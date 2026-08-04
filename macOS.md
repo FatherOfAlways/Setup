@@ -20,28 +20,24 @@
 	softwareupdate --install-rosetta --agree-to-license
 	```
 
-4. Install [`Homebrew`](https://brew.sh/) packages apps from [`brewfile`](https://www.dropbox.com/sh/wljpxtuticvsyzu/AACAe58Dmzq5h5uCeRfgcGnUa?dl=0):
+4. Install [`Homebrew`](https://brew.sh/) packages from your `brewfile`:
 
 	```
 	brew bundle --file "/PATH/TO/FILE/"
 	```
 
 
-## iTerm
 
-1. Install [`iTerm:`](https://iterm2.com/)
+## Ghostty
+
+1. Install [Ghostty](https://ghostty.org/docs):
 
 	```
-	brew install iterm2
+	brew install --cask ghostty
 	```
 
-2. Restore the following file to `~/Library/Application Support/iTerm2/DynamicProfiles` from backup:
+2. Restore `config.ghostty` to `~/Library/Application Support/com.mitchellh.ghostty` from backup:
 
-	* `iTermPersonalised.json`
-
-3. Restore the following file to `~/Library/Preferences` from backup:
-
-	* `com.googlecode.iterm2.plist`
 
 
 ## Shell
@@ -54,42 +50,40 @@
 
 2. Install [`Oh My Posh`](https://ohmyposh.dev/):
 
-	```
-	brew install gcc
-	```
+	1. Install:
+
+		```
+		brew install jandedobbeleer/oh-my-posh/oh-my-posh
+		```
+
+	2. Add `jandedobbeleer/oh-my-posh` to trusted formulae:
+
+		```
+		brew trust jandedobbeleer/oh-my-posh
+		```
+
+   3. Install Nerd font - `Meslo`:
+
+		```
+		oh-my-posh font install Meslo
+		```
+
+4. Install [`lsd`](https://github.com/Peltoche/lsd):
 
 	```
-	brew install jandedobbeleer/oh-my-posh/oh-my-posh
+	brew install lsd
 	```
 
-3. Install Nerd font - `Meslo`:
+5. Install [`fzf`](https://github.com/junegunn/fzf):
 
 	```
-	oh-my-posh font install
+	brew install fzf
 	```
 
-	_(If that doesn't work, manually install [`MesloLGS NF Regular`.](https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf) [](https://www.nerdfonts.com/))_
+6. Install [`micro`](https://github.com/micro-editor/micro):
 
-4. Install [`Oh My Zsh`](https://github.com/ohmyzsh/ohmyzsh):
-
-	```
-	sudo sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-	```
-
-5. (If applicable) Take ownership of the `.oh-my-zsh` folder:
-
-	```
-	cd ~
-	```
-
-	```
-	chown -R USERNAME:admin .oh-my-zsh
-	```
-
-6. Navigate to `.oh-my-zsh/custom/plugins` lugins folder:
-
-	```
-	cd /Users/USERNAME/.oh-my-zsh/custom/plugins
+	```bash
+	brew install micro
 	```
 
 7. Install the following [`Oh My Zsh`](https://github.com/ohmyzsh/ohmyzsh) plugins:
@@ -97,71 +91,42 @@
 	* [`zsh-autosuggestions`](https://github.com/zsh-users/zsh-autosuggestions)
 
 		```bash
-		git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+		brew install zsh-autosuggestions
 		```
 
 	* [`zsh-syntax-highlighting`](https://github.com/zsh-users/zsh-syntax-highlighting)
 
 		```bash
-		git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+		brew install zsh-syntax-highlighting
 		```
 
 	* [`zsh-history-substring-search`](https://github.com/zsh-users/zsh-history-substring-search)
 
 		```bash
-		git clone https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-history-substring-search
+		brew install zsh-history-substring-search
 		```
 
 	* [`you-should-use`](https://github.com/MichaelAquilina/zsh-you-should-use#installation)
 
 		```bash
-		git clone https://github.com/MichaelAquilina/zsh-you-should-use.git $ZSH_CUSTOM/plugins/you-should-use
+		brew install zsh-you-should-use
 		```
 
-8. Install [`lsd`](https://github.com/Peltoche/lsd):
+8.  Restore:
 
-	```
-	brew install lsd
-	```
-
-9. Install [`fzf`](https://github.com/junegunn/fzf):
-
-	```
-	brew install fzf
-	```
-
-10. Install and enable `nano` syntax highlighting:
-
-	```
-	brew install nano nanorc
-	```
-
-	```bash
-	echo 'include "'"$(brew --cellar nano)"'/*/share/nano/*.nanorc"' >> ~/.nanorc
-	```
-
-10. Restore:
 	- To `~/`:
 
-        * `.oh-my-zsh`
         * `.poshthemes`
         * `.fzf.zsh`
         * `.zsh_history`
         * [`.zshrc`](zshrc.md)
+        * [`.zshrc_aliases`](zshrc.md)
 
 	- To `~/.config`:
 
         * `lsd`
 
-    - To `~/Library/Application Support/iTerm2/DynamicProfiles`:
-
-    	* `iTermPersonalised.json`
-
-    - To `~/Library/Preferences`:
-
-    	* `com.googlecode.iterm2.plist`
-
-11. Enable [Touch ID for `sudo`](https://sixcolors.com/post/2023/08/in-macos-sonoma-touch-id-for-sudo-can-survive-updates/):
+9.  Enable [Touch ID for `sudo`](https://sixcolors.com/post/2023/08/in-macos-sonoma-touch-id-for-sudo-can-survive-updates/):
 
 	1. Navigate to the authentication directory > copy template to system-readable file > open in text editor:
 
@@ -179,14 +144,16 @@
 
 	2. Uncomment row with `pam_tid.so` and save the changes (⌃X, ↩).
 
+
+
 ## System
 
 An awesome collection of these commands can be found [here](https://git.herrbischoff.com/awesome-macos-command-line/about/).
 
-* Allow Apps from Anywhere in Gatekeeper:
+* Stop macOS from indexing network drives:
 
 	```bash
-	sudo spctl --master-disable
+	defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE
 	```
 
 * Change Dock Size:
@@ -199,12 +166,6 @@ An awesome collection of these commands can be found [here](https://git.herrbisc
 
 	```bash
 	defaults write com.apple.Dock size-immutable -bool true && killall Dock
-	```
-
-* Enable 'Expanded Save Dialog' as Default:
-
-	```bash
-	defaults write -g NSNavPanelExpandedStateForSaveMode -bool TRUE
 	```
 
 * Disable Animations When Opening the Info Window:
@@ -240,9 +201,9 @@ An awesome collection of these commands can be found [here](https://git.herrbisc
 
 ## SSH
 
-1. Restore the following file to `/private/etc/ssh` from backup:
+1. Restore the following file to `/etc/ssh/sshd_config.d/` from backup:
 
-	* `sshd_config`
+	* `00-custom-rules.conf`
 
 2. Restore the following files to `~/.ssh` from backup:
 
@@ -267,5 +228,5 @@ An awesome collection of these commands can be found [here](https://git.herrbisc
 * Enable [**Root**](https://www.maketecheasier.com/enable-root-user-mac/) User:
 
 	```
-	dsenableroot -u USERNAME
+	dsenableroot -u [USERNAME]
 	```

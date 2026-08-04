@@ -76,18 +76,11 @@
 	winget install JanDeDobbeleer.OhMyPosh -s winget
 	```
 
-3. Install [**Nerd Fonts**](https://www.nerdfonts.com/):
+3. Install Nerd font - `Meslo`:
 
-	1. Run the [**`oh-my-posh installer`**](https://ohmyposh.dev/docs/installation/fonts):
-
-		```bash
-		oh-my-posh font install
-		```
-
-	2. Install `Meslo`.
-	3. Restart Terminal.
-	4. Terminal > Settings (Ctrl + ,) > Profiles > Defaults > Apperance > Font Face > `MesloLGSDZ NF`.
-	5. _ALTERNATIVE: Install [**`MesloLGS NF Regular.ttf`**](https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf) manually._
+	```bash
+	oh-my-posh font install Meslo
+	```
 
 4. Install [**Modules**](https://www.powershellgallery.com/):
 
@@ -107,14 +100,14 @@
 
 6. Restore:
 
-   - [**PowerShell**](https://github.com/PowerShell/PowerShell) Profiles from backup:
+	- [**PowerShell**](https://github.com/PowerShell/PowerShell) Profiles from backup:
 
-        - `C:\Users\USERNAME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
-        - `C:\Users\USERNAME\Documents\PowerShell\Microsoft.VSCode_profile.ps1`
+		- `C:\Users\USERNAME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
+		- `C:\Users\USERNAME\Documents\PowerShell\Microsoft.VSCode_profile.ps1`
 
-   - Restore [**Windows Terminal**](https://github.com/microsoft/terminal) Settings:
+	- Restore [**Windows Terminal**](https://github.com/microsoft/terminal) Settings:
 
-       - `C:\Users\USERNAME\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`
+		- `C:\Users\USERNAME\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`
 
 7.  Configure **Open SSH**.
 

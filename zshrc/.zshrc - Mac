@@ -1,68 +1,99 @@
-# Newline before every command
-precmd() { print "" }
-# SOLVED WITH OMP
+# ---------- ZSH ---------- #
 
-# Paths to zsh
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/opt/homebrew/sbin:$PATH"
 export PATH="/usr/local/sbin:$PATH"
 
-# Path to your oh-my-zsh installation.
-export ZSH="/Users/fatherofalways/.oh-my-zsh"
+# Autocorrect
+# setopt CORRECT
 
-# Enable oh-my-posh
-# As the standard terminal has issues displaying the ANSI characters correctly, you might want to skip loading just for that terminal
-eval "$(oh-my-posh init zsh --config '/Users/fatherofalways/.poshthemes/TheCollabShort-2.2.omp.json')"
+# Newline before every command
+# precmd() { print "" }
 
-# Zsh automatically detects directories in $fpath that might have insecure permissions.
-# DISABLED FOR PERFORMANCE
-ZSH_DISABLE_COMPFIX="true"
 
-# bracketed-paste-magic and url-quote-magic are two Zsh utilities that are known buggy in some Zsh versions or user setups.
-# If you're having problems when pasting URLs or pasting anything at all, use this setting to disable them.
-# DISABLED FOR PERFORMANCE
-DISABLE_MAGIC_FUNCTIONS="true"
+# ---------- Oh My Posh ---------- #
 
-# Uncomment the following line to disable bi-weekly auto-update checks.
-DISABLE_AUTO_UPDATE="true"
+# Enable oh-my-posh (Vanilla)
+# eval "$(oh-my-posh init zsh --config '/Users/fatherofalways/.poshthemes/TheCollabShortLongpath-2.4.omp.json')"
 
-# Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
+# Enable oh-my-posh (Advanced)
+# LC_DEVICE_TYPE has to be set up on the client as environmental variable/custom SSH directive/startup command
+if [[ "$LC_DEVICE_TYPE" == "iphone" ]]; then
+  # Loads the compact theme if the LC_DEVICE_TYPE matches "iphone"
+  eval "$(oh-my-posh init zsh --config '/Users/fatherofalways/.poshthemes/MainStripped-1.1.omp.json')"
+else
+  # Defaults to your main theme for everything else
+  eval "$(oh-my-posh init zsh --config '/Users/fatherofalways/.poshthemes/MainLongpath-1.0.omp.json')"
+fi
 
-# Uncomment the following line if you want to disable marking untracked files under VCS as dirty.
-# This makes repository status check for large repositories much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
 
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(
-  zsh-syntax-highlighting
-  git
-  copyfile
-  history
-  sudo
-  colored-man-pages
-  you-should-use
-  zsh-autosuggestions
-  zsh-history-substring-search
-  macos
-)
+# ---------- ZSH Goodies ---------- #
 
-# Enable oh-my-zsh
-# HAS TO BE HERE at the bottom FOR oh-my-zsh PLUGINS TO WORK
-source $ZSH/oh-my-zsh.sh
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  # macOS (Homebrew)
+  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+  source /opt/homebrew/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+  source /opt/homebrew/share/zsh-you-should-use/you-should-use.plugin.zsh
+else
+  # Ubuntu / Linux (Git Clones)
+  source ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  source ~/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+  source ~/.zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+  source ~/.zsh/plugins/zsh-you-should-use/you-should-use.plugin.zsh
+fi
 
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
+# zsh-history-substring-search: Config
+HISTORY_SUBSTRING_SEARCH_PREFIXED=true                        # Match only the beginning
 
-# Remove history size limit (oh-my-zsh)
-export HISTSIZE=1000000000
-export SAVEHIST=$HISTSIZE
-setopt EXTENDED_HISTORY
+export HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND=''            # Disable string highlighting
+export HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND=''
+
+bindkey '^[[A' history-substring-search-up                    # Bind standard terminal escape sequences
+bindkey '^[[B' history-substring-search-down
+bindkey '^[OA' history-substring-search-up                    # Bind SSH / Application Mode escape sequences
+bindkey '^[OB' history-substring-search-down
+
+if [[ -n "$terminfo[kcuu1]" ]]; then                          # Bind terminfo keys as a fallback for dynamic terminal environments
+  bindkey "$terminfo[kcuu1]" history-substring-search-up
+fi
+if [[ -n "$terminfo[kcud1]" ]]; then
+  bindkey "$terminfo[kcud1]" history-substring-search-down
+fi
+
+# you-should-use.plugin: Config
+autoload -U colors && colors
+export YSU_MESSAGE_POSITION="before"
+export YSU_MESSAGE_FORMAT="${fg[yellow]}💡 Command '${reset_color}${bold_color}${fg[blue]}%command${reset_color}${fg[yellow]}' has an existing alias: '${reset_color}${bold_color}${fg[blue]}%alias${reset_color}${fg[yellow]}'.${reset_color}"
+
+# Native Tab Completion setup
+autoload -Uz compinit && compinit
+
+# History setup
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=1000000000
+SAVEHIST=$HISTSIZE
+setopt EXTENDED_HISTORY          # Write timestamps to history
+setopt HIST_EXPIRE_DUPS_FIRST    # Expire duplicate entries first
+setopt HIST_IGNORE_DUPS          # Don't record dupes in a row
+setopt HIST_IGNORE_ALL_DUPS      # Delete old dupe when new one logged
+setopt HIST_FIND_NO_DUPS         # Do not display a line previously found
+setopt HIST_IGNORE_SPACE         # Don't record lines starting with a space
+setopt SHARE_HISTORY             # Share history across shell instances
 
 # FZF config
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export FZF_DEFAULT_OPTS='--height 25% --layout=reverse'
+
+# Load separate aliases file
+if [[ -f "$HOME/.zshrc_aliases" ]]; then
+  source "$HOME/.zshrc_aliases"
+fi
+
+
+# ---------- macOS Specific ---------- #
+
+# Node Version Manager 
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

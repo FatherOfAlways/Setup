@@ -163,7 +163,7 @@ sudo apt update && sudo apt upgrade
 	4. Download my `Oh My Posh` theme:
 
 		```bash
-		cd ~ && mkdir ~/.poshthemes && cd .poshthemes/ && wget 'https://raw.githubusercontent.com/FatherOfAlways/Setup/refs/heads/main/poshthemes/MainLongpath-1.0.omp.json' && wget 'https://raw.githubusercontent.com/FatherOfAlways/Setup/refs/heads/main/poshthemes/MainStripped-1.0.omp.json'
+		cd ~ && mkdir ~/.poshthemes && cd .poshthemes/ && wget 'https://raw.githubusercontent.com/FatherOfAlways/Setup/refs/heads/main/poshthemes/MainLongpath-1.0.omp.json' && wget 'https://raw.githubusercontent.com/FatherOfAlways/Setup/refs/heads/main/poshthemes/MainStripped-1.1.omp.json'
 		```
 
 		_(Check if the `wget` link above is still correct.)_

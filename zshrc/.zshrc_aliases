@@ -47,12 +47,13 @@ alias grh='git reset'
 alias grhh='git reset --hard'
 
 
+# ---------- Node Aliases ---------- #
+
+alias nprd='npm run dev'
+alias nprg='npm run generate'
+
+
 # ---------- Navigation Aliases ---------- #
 
 alias ls='lsd'
 alias lsa='ls -lah'
-
-
-# ---------- macOS Specific ---------- #
-
-# [REDACTED]
